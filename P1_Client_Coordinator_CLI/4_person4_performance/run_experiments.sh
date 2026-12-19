@@ -4,8 +4,8 @@
 
 # --- 1. EXPERIMENT CONFIGURATION ---
 # Set CONFIG_ID to "A" (1 server), "B" (2 servers, same host), or "C" (2 hosts)
-CONFIG_ID="B"
-SERVERS=2 # 1 for Config A, 2 for Config B or C
+CONFIG_ID="A"
+SERVERS=1 # 1 for Config A, 2 for Config B or C
 WARMUP_RUNS=1 # Number of warm-up runs (excluded from averages)
 REPS=3 # Minimum 3 measured repetitions per configuration
 
