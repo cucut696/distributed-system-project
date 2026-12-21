@@ -78,9 +78,24 @@ public final class SearchClient {
         Thread hook = new Thread(new Runnable() {
             @Override
             public void run() {
-                coordinator.cancelCurrent();
+              System.out.println();
+              System.out.println("----------------------------------------------");
+              System.out.println("CANCELLATION REQUESTED (Ctrl+C)");
+              System.out.println("Status: INCOMPLETE");
+              System.out.println("The search was interrupted and is NOT a 'not found' result.");
+
+              try {
+                  coordinator.cancelCurrent();
+                  System.out.println("Cancellation cleanup completed or attempted.");
+               } catch (Exception e) {
+                  System.out.println("Warning: cancellation cleanup encountered an error: "
+                    + e.getMessage());
+               }
+
+               System.out.println("----------------------------------------------");
             }
-        }, "cancel-on-exit");
+         }, "cancel-on-exit");
+         
         Runtime.getRuntime().addShutdownHook(hook);
 
         SearchOutcome o = coordinator.search(a.hash, a.length, a.servers, a.threads, timeout);
