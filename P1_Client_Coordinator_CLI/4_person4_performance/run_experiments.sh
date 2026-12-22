@@ -4,8 +4,8 @@
 
 # --- 1. EXPERIMENT CONFIGURATION ---
 # Set CONFIG_ID to "A" (1 server), "B" (2 servers, same host), or "C" (2 hosts)
-CONFIG_ID="A"
-SERVERS=1 # 1 for Config A, 2 for Config B or C
+CONFIG_ID="C"
+SERVERS=2 # 1 for Config A, 2 for Config B or C
 WARMUP_RUNS=1 # Number of warm-up runs (excluded from averages)
 REPS=3 # Minimum 3 measured repetitions per configuration
 
@@ -16,7 +16,7 @@ ERR_LOG="4_person4_performance/errors_${CONFIG_ID}.log"
 # --- 2. TEST CASES (Format: "password_length:md5_hash") ---
 # Official 4- and 5-character MD5 hashes for Experiments 1 and 2
 TEST_CASES=(
-"4:9d64f0e38b080d131c1a27140df4e13b"
+#"4:9d64f0e38b080d131c1a27140df4e13b"
 "5:e76b29d2dfffb1a327d49a797d34c8a7"
 )
 
@@ -26,7 +26,7 @@ TEST_CASES=(
 if [ "$SERVERS" -eq 1 ]; then
 THREADS_LIST=(1 2 4 6 8 10)
 else
-THREADS_LIST=(1 2 3 4 5 6 8 10)
+THREADS_LIST=(2 3 4 5 6 8 10)
 fi
 
 # Ensure output directory exists
